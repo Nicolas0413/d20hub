@@ -264,7 +264,7 @@ def exportar_view(request, ficha_id):
     itens = Item.objects.filter(inventario=ficha.inventario)
     
     dados_ficha = {"nome": ficha.nome, "personagem": ficha.personagem, "nex": ficha.nex, "classe": ficha.classe, "trilha": ficha.trilha, "origem": ficha.origem, "patente": ficha.patente, "tamanho": ficha.tamanho, "anotacoes": ficha.anotacoes, "aparencia": ficha.aparencia, "historia": ficha.historia}
-    dados = {"sistema": ficha.sistema, "dados_ficha": dados_ficha, "estatisticas": estatisticas, "pericias": pericias, "habilidades": habilidades, "ataques": ataques, "inventario": inventario, "itens": itens}
+
     estatisticas = {"forca": status.forca, "agilidade": status.agilidade, "vigor": status.vigor, "intelecto": status.intelecto, "presenca": status.presenca, "carisma": status.carisma, "pv_atual": status.pv_atual, "pv_maximos": status.pv_maximos, "pe_atual": status.pe_atual, "pe_maximos": status.pe_maximos, "sanidade_atual": status.sanidade_atual, "sanidade_maxima": status.sanidade_maxima, "defesa": status.defesa, "esquiva": status.esquiva, "bloqueio": status.bloqueio}
     inventario = {"carga_atual": inventario.carga_atual, "carga_maxima": inventario.carga_maxima, "cat1": inventario.cat1, "cat2": inventario.cat2, "cat3": inventario.cat3, "cat4": inventario.cat4}
     pericias = list(pericias.values("nome", "descricao", "pagina", "dados", "treinamento", "bonus", "atributo"))
@@ -272,7 +272,7 @@ def exportar_view(request, ficha_id):
     ataques = list(ataques.values("nome", "dano", "critico"))
     itens = list(itens.values("nome", "categoria", "espaco", "descricao"))
 
-    dados = {"dados_ficha": dados_ficha, "estatisticas": estatisticas, "pericias": pericias, "habilidades": habilidades,"ataques": ataques, "inventario": inventario, "itens": itens}
+    dados = {"sistema": ficha.sistema, "dados_ficha": dados_ficha, "estatisticas": estatisticas, "pericias": pericias, "habilidades": habilidades, "ataques": ataques, "inventario": inventario, "itens": itens}
 
     arquivo = HttpResponse(json.dumps(dados, indent=4, cls=DjangoJSONEncoder, ensure_ascii=False), content_type='application/json')
     arquivo['Content-Disposition'] = ('attachment; filename="ficha.json"')
