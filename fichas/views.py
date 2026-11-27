@@ -289,8 +289,7 @@ def importar_view(request, ficha_id):
         arquivo = request.FILES.get("arquivo")
         if not arquivo:
             return JsonResponse({"status": False, "mensagem": "Nenhum arquivo enviado."})
-        if not isinstance(dados, dict):
-            return JsonResponse({"status": False, "mensagem": "Formato de JSON inválido."})
+        
         try:
             conteudo = arquivo.read()
             if isinstance(conteudo, bytes):
