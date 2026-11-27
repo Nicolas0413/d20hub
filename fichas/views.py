@@ -79,6 +79,9 @@ def lista_autorizados(objeto, permissao):
 
     ficha = objeto if isinstance(objeto, Ficha) else getattr(objeto, "ficha", None)
     if ficha is None:
+        inventario = getattr(objeto, "inventario", None)
+        ficha = getattr(inventario, "ficha", None)
+    if ficha is None:
         return []
 
     valor_permissao = getattr(ficha, permissao)
