@@ -4,6 +4,87 @@ body {
     font-family: 'Franklin Gothic Medium', Courier, monospace;
 }
 
+.language-selector {
+    display: inline-block;
+    padding: 0;
+    margin: 0;
+}
+
+.language-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 13px;
+
+    background: #141414;
+    border: 1px solid #831502;
+    border-radius: 10px;
+
+    box-shadow: 0 0 8px rgba(131, 21, 2, 0.25);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.toolbar {
+    position: relative;
+}
+
+.seletor-idioma-container {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.language-control:hover {
+    border-color: rgb(192, 33, 33);
+    box-shadow: 0 0 12px rgba(192, 33, 33, 0.45);
+    background: #1c1c1c;
+}
+
+.language-flag {
+    font-size: 19px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.language-control select {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.language-arrow {
+    color: rgb(192, 33, 33);
+    font-size: 18px;
+    font-weight: bold;
+    pointer-events: none;
+    transition: color 0.25s ease;
+}
+
+.language-control:hover .language-arrow {
+    color: rgb(247, 40, 40);
+}
+
+.language-control select option {
+    background-color: #141414;
+    color: white;
+}
+
+.language-control:focus-within {
+    border-color: rgb(247, 40, 40);
+    box-shadow: 0 0 12px rgba(192, 33, 33, 0.6);
+}
+
 #retornar { 
     background: rgb(192,33,33);
     color: rgb(247,237,237);
@@ -421,5 +502,24 @@ input::placeholder {
     #retornar {
         top: 12px;
         left: 12px;
+    }
+}
+
+@media (max-width: 720px) {
+    .seletor-idioma-container {
+        right: 15px;
+        top: 15px;
+        transform: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .seletor-idioma-container {
+        right: 12px;
+        top: 12px;
+    }
+
+    .language-control {
+        padding: 7px 9px;
     }
 }

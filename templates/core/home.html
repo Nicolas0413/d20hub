@@ -6,9 +6,9 @@
     <title>Menu</title>
     {% load static %}
     {% load i18n %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=1.125">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=1.1251">
     <script src="{% url 'javascript-catalog' %}"></script>
-    <script src="{% static 'js/scripts.js' %}?v=1.13" defer></script>
+    <script src="{% static 'js/scripts.js' %}?v=1.131" defer></script>
     <link rel="icon" type="image/x-icon" href="{% static 'img/d20hub.ico' %}">
     <style>
         .sketchy_een {
@@ -43,6 +43,10 @@
 <body>
     <div class="toolbar">
         <h1>{% trans "Menu Principal" %}</h1>
+
+        <div class="seletor-idioma-container">
+            {% include 'componentes/seletor_idioma.html' %}
+        </div>
     </div>
     <h2 id="saudacao">
         <span id="texto-boas-vindas"></span><span id="nome-usuario" data-usuario="{{ usuario }}"></span><span id="final"></span><span class="cursor">|</span>
@@ -78,9 +82,6 @@
             </a>
             <p>{% trans "Sair" %}</p>
         </div>
-    </div>
-    <div class="seletor-idioma-container">
-        {% include 'componentes/seletor_idioma.html' %}
     </div>
     <footer class="rodape">
         <div class="creditos-site">
